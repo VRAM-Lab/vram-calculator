@@ -6,7 +6,7 @@ How much GPU memory does a model need for inference? Weights + KV cache + runtim
 npx github:VRAM-Lab/vram-calculator qwen3-32b --users 10
 ```
 
-**Online version:** [vramlab.ru/kalkulyator-vram](https://vramlab.ru/kalkulyator-vram/)
+**Online version:** [vramlab.ru/kalkulyator-vram](https://vramlab.ru/kalkulyator-vram/) · **Dataset with 603 ready estimates:** [Hugging Face](https://huggingface.co/datasets/VRAM-Lab/llm-vram-requirements)
 
 ## Example
 
