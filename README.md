@@ -3,7 +3,7 @@
 How much GPU memory does a model need for inference? Weights + KV cache + runtime, and which GPUs it fits.
 
 ```bash
-npx github:VRAM-Lab/vram-calculator qwen3-32b --users 10
+npx vram-calculator qwen3-32b --users 10
 ```
 
 **Online version:** [vramlab.ru/kalkulyator-vram](https://vramlab.ru/kalkulyator-vram/) · **Dataset with 603 ready estimates:** [Hugging Face](https://huggingface.co/datasets/VRAM-Lab/llm-vram-requirements)
@@ -11,7 +11,7 @@ npx github:VRAM-Lab/vram-calculator qwen3-32b --users 10
 ## Example
 
 ```
-$ npx github:VRAM-Lab/vram-calculator qwen3-32b --users 10
+$ npx vram-calculator qwen3-32b --users 10
 Qwen3-32B · fp16 · ctx 32768 · 10 user(s)
 
   weights     61.0 GiB
@@ -49,6 +49,10 @@ All values in GiB.
 Occupancy: up to 70 % roomy, up to 85 % fits, up to 90 % tight, above that does not fit.
 
 ## As a library
+
+```bash
+npm install vram-calculator
+```
 
 ```js
 import { estimate, fits } from "vram-calculator";
