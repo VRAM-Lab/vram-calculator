@@ -1,0 +1,46 @@
+{
+  "name": "vram-calculator",
+  "version": "1.0.0",
+  "description": "How much GPU memory (VRAM) does an LLM need? Weights + KV cache + runtime for Qwen, DeepSeek, Llama, Kimi, gpt-oss and more, with matching NVIDIA and AMD GPU setups.",
+  "type": "module",
+  "exports": "./src/index.js",
+  "bin": {
+    "vram-calculator": "bin/cli.js"
+  },
+  "files": [
+    "src",
+    "bin",
+    "data"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20.10"
+  },
+  "keywords": [
+    "vram",
+    "gpu",
+    "llm",
+    "kv-cache",
+    "inference",
+    "vllm",
+    "calculator",
+    "nvidia",
+    "h200",
+    "b200",
+    "qwen",
+    "deepseek",
+    "llama"
+  ],
+  "homepage": "https://vramlab.ru/kalkulyator-vram/",
+  "author": "VRAM Lab (https://vramlab.ru)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VRAM-Lab/vram-calculator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/VRAM-Lab/vram-calculator/issues"
+  }
+}

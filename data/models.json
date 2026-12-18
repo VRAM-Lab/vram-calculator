@@ -1,0 +1,469 @@
+{
+  "checked": "2026-11-20",
+  "models": [
+    {
+      "id": "qwen3-32b",
+      "name": "Qwen3-32B",
+      "family": "Qwen",
+      "params_b": 32.76,
+      "layers": 64,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "ctx_max": 40960,
+      "weights_bytes": {
+        "fp8": 34322567640,
+        "int4": 19325481744
+      },
+      "sources": [
+        "https://huggingface.co/Qwen/Qwen3-32B/resolve/main/config.json",
+        "https://huggingface.co/api/models/Qwen/Qwen3-32B",
+        "https://huggingface.co/Qwen/Qwen3-32B-FP8",
+        "https://huggingface.co/Qwen/Qwen3-32B-AWQ"
+      ]
+    },
+    {
+      "id": "qwen3-8b",
+      "name": "Qwen3-8B",
+      "family": "Qwen",
+      "params_b": 8.19,
+      "layers": 36,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "ctx_max": 40960,
+      "weights_bytes": {
+        "fp8": 9436628784,
+        "int4": 6098581864
+      },
+      "sources": [
+        "https://huggingface.co/Qwen/Qwen3-8B/resolve/main/config.json",
+        "https://huggingface.co/api/models/Qwen/Qwen3-8B",
+        "https://huggingface.co/Qwen/Qwen3-8B-FP8",
+        "https://huggingface.co/Qwen/Qwen3-8B-AWQ"
+      ]
+    },
+    {
+      "id": "qwen3-14b",
+      "name": "Qwen3-14B",
+      "family": "Qwen",
+      "params_b": 14.77,
+      "layers": 40,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "ctx_max": 40960,
+      "weights_bytes": {
+        "fp8": 16326253296,
+        "int4": 9976690240
+      },
+      "sources": [
+        "https://huggingface.co/Qwen/Qwen3-14B/resolve/main/config.json",
+        "https://huggingface.co/api/models/Qwen/Qwen3-14B",
+        "https://huggingface.co/Qwen/Qwen3-14B-FP8",
+        "https://huggingface.co/Qwen/Qwen3-14B-AWQ"
+      ]
+    },
+    {
+      "id": "qwen3-30b-a3b",
+      "name": "Qwen3-30B-A3B",
+      "family": "Qwen",
+      "params_b": 30.53,
+      "active_b": 3.3,
+      "layers": 48,
+      "kv_heads": 4,
+      "head_dim": 128,
+      "ctx_max": 40960,
+      "weights_bytes": {
+        "fp8": 32449487768
+      },
+      "sources": [
+        "https://huggingface.co/Qwen/Qwen3-30B-A3B/resolve/main/config.json",
+        "https://huggingface.co/api/models/Qwen/Qwen3-30B-A3B",
+        "https://huggingface.co/Qwen/Qwen3-30B-A3B",
+        "https://huggingface.co/Qwen/Qwen3-30B-A3B-FP8"
+      ]
+    },
+    {
+      "id": "qwen3-235b-a22b",
+      "name": "Qwen3-235B-A22B",
+      "family": "Qwen",
+      "params_b": 235.09,
+      "active_b": 22,
+      "layers": 94,
+      "kv_heads": 4,
+      "head_dim": 128,
+      "ctx_max": 40960,
+      "weights_bytes": {
+        "fp8": 239044149304
+      },
+      "sources": [
+        "https://huggingface.co/Qwen/Qwen3-235B-A22B/resolve/main/config.json",
+        "https://huggingface.co/api/models/Qwen/Qwen3-235B-A22B",
+        "https://huggingface.co/Qwen/Qwen3-235B-A22B-FP8"
+      ]
+    },
+    {
+      "id": "qwen3.5-122b-a10b",
+      "name": "Qwen3.5-122B-A10B",
+      "family": "Qwen",
+      "params_b": 125.09,
+      "active_b": 10,
+      "layers": 12,
+      "kv_heads": 2,
+      "head_dim": 256,
+      "ctx_max": 262144,
+      "weights_bytes": {
+        "fp8": 127163011832,
+        "int4": 78864326320
+      },
+      "sources": [
+        "https://huggingface.co/Qwen/Qwen3.5-122B-A10B/resolve/main/config.json",
+        "https://huggingface.co/api/models/Qwen/Qwen3.5-122B-A10B",
+        "https://huggingface.co/Qwen/Qwen3.5-122B-A10B-FP8",
+        "https://huggingface.co/Qwen/Qwen3.5-122B-A10B-GPTQ-Int4"
+      ]
+    },
+    {
+      "id": "qwen3.5-397b-a17b",
+      "name": "Qwen3.5-397B-A17B",
+      "family": "Qwen",
+      "params_b": 403.4,
+      "active_b": 17,
+      "layers": 15,
+      "kv_heads": 2,
+      "head_dim": 256,
+      "ctx_max": 262144,
+      "weights_bytes": {
+        "fp8": 406151669464
+      },
+      "sources": [
+        "https://huggingface.co/Qwen/Qwen3.5-397B-A17B/resolve/main/config.json",
+        "https://huggingface.co/api/models/Qwen/Qwen3.5-397B-A17B",
+        "https://huggingface.co/Qwen/Qwen3.5-397B-A17B-FP8"
+      ]
+    },
+    {
+      "id": "qwen3.6-35b-a3b",
+      "name": "Qwen3.6-35B-A3B",
+      "family": "Qwen",
+      "params_b": 35.95,
+      "active_b": 3,
+      "layers": 10,
+      "kv_heads": 2,
+      "head_dim": 256,
+      "ctx_max": 262144,
+      "weights_bytes": {
+        "fp8": 37463662160
+      },
+      "sources": [
+        "https://huggingface.co/Qwen/Qwen3.6-35B-A3B/resolve/main/config.json",
+        "https://huggingface.co/api/models/Qwen/Qwen3.6-35B-A3B",
+        "https://huggingface.co/Qwen/Qwen3.6-35B-A3B-FP8"
+      ]
+    },
+    {
+      "id": "qwen3.8-27b",
+      "name": "Qwen3.8-27B",
+      "family": "Qwen",
+      "params_b": 27.78,
+      "layers": 16,
+      "kv_heads": 4,
+      "head_dim": 256,
+      "ctx_max": 262144,
+      "weights_bytes": {
+        "fp8": 30866866928
+      },
+      "sources": [
+        "https://huggingface.co/Qwen/Qwen3.8-27B/resolve/main/config.json",
+        "https://huggingface.co/api/models/Qwen/Qwen3.8-27B",
+        "https://huggingface.co/Qwen/Qwen3.8-27B-FP8"
+      ]
+    },
+    {
+      "id": "qwen3.8-flash-next",
+      "name": "Qwen3.8-Flash-Next",
+      "family": "Qwen",
+      "params_b": 176,
+      "active_b": 6,
+      "layers": 12,
+      "kv_heads": 2,
+      "head_dim": 256,
+      "ctx_max": 262144,
+      "weights_bytes": {
+        "fp8": 185523317458
+      },
+      "sources": [
+        "https://huggingface.co/Qwen/Qwen3.8-Flash-Next/resolve/main/config.json",
+        "https://huggingface.co/Qwen/Qwen3.8-Flash-Next-FP8"
+      ]
+    },
+    {
+      "id": "qwen3.8-2.4t-a95b",
+      "name": "Qwen3.8-2.4T-A95B",
+      "family": "Qwen",
+      "params_b": 2446.18,
+      "active_b": 95,
+      "layers": 23,
+      "kv_heads": 4,
+      "head_dim": 256,
+      "ctx_max": 262144,
+      "weights_bytes": {
+        "fp8": 2496102697232
+      },
+      "sources": [
+        "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B/resolve/main/config.json",
+        "https://huggingface.co/api/models/Qwen/Qwen3.8-2.4T-A95B",
+        "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B-FP8"
+      ]
+    },
+    {
+      "id": "llama-3.1-8b",
+      "name": "Llama 3.1 8B",
+      "family": "Llama",
+      "params_b": 8.03,
+      "layers": 32,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "ctx_max": 131072,
+      "weights_bytes": {
+        "fp8": 9081287040,
+        "int4": 5727938576
+      },
+      "sources": [
+        "https://huggingface.co/unsloth/Meta-Llama-3.1-8B-Instruct/resolve/main/config.json",
+        "https://huggingface.co/api/models/meta-llama/Llama-3.1-8B-Instruct",
+        "https://huggingface.co/nvidia/Llama-3.1-8B-Instruct-FP8",
+        "https://huggingface.co/hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4"
+      ]
+    },
+    {
+      "id": "llama-3.1-70b",
+      "name": "Llama 3.1 70B",
+      "family": "Llama",
+      "params_b": 70.55,
+      "layers": 80,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "ctx_max": 131072,
+      "weights_bytes": {
+        "fp8": 72656585760,
+        "int4": 39767996256
+      },
+      "sources": [
+        "https://huggingface.co/nvidia/Llama-3.1-70B-Instruct-FP8/resolve/main/config.json",
+        "https://huggingface.co/api/models/meta-llama/Llama-3.1-70B-Instruct",
+        "https://huggingface.co/nvidia/Llama-3.1-70B-Instruct-FP8",
+        "https://huggingface.co/hugging-quants/Meta-Llama-3.1-70B-Instruct-AWQ-INT4"
+      ]
+    },
+    {
+      "id": "llama-3.3-70b",
+      "name": "Llama 3.3 70B",
+      "family": "Llama",
+      "params_b": 70.55,
+      "layers": 80,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "ctx_max": 131072,
+      "weights_bytes": {
+        "fp8": 72656585760
+      },
+      "sources": [
+        "https://huggingface.co/unsloth/Llama-3.3-70B-Instruct/resolve/main/config.json",
+        "https://huggingface.co/api/models/meta-llama/Llama-3.3-70B-Instruct",
+        "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-70B/resolve/main/config.json",
+        "https://huggingface.co/nvidia/Llama-3.3-70B-Instruct-FP8"
+      ]
+    },
+    {
+      "id": "llama-3.1-405b",
+      "name": "Llama 3.1 405B",
+      "family": "Llama",
+      "params_b": 405.85,
+      "layers": 126,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "ctx_max": 131072,
+      "weights_bytes": {
+        "fp8": 410060551984,
+        "int4": 219278451608
+      },
+      "sources": [
+        "https://huggingface.co/RedHatAI/Meta-Llama-3.1-405B-Instruct-FP8/resolve/main/config.json",
+        "https://huggingface.co/api/models/meta-llama/Llama-3.1-405B-Instruct",
+        "https://huggingface.co/RedHatAI/Meta-Llama-3.1-405B-Instruct-FP8",
+        "https://huggingface.co/hugging-quants/Meta-Llama-3.1-405B-Instruct-AWQ-INT4"
+      ]
+    },
+    {
+      "id": "gpt-oss-20b",
+      "name": "gpt-oss-20b",
+      "family": "gpt-oss",
+      "params_b": 20.91,
+      "active_b": 3.6,
+      "layers": 12,
+      "kv_heads": 8,
+      "head_dim": 64,
+      "ctx_max": 131072,
+      "weights_bytes": {
+        "int4": 13761316904
+      },
+      "sources": [
+        "https://huggingface.co/openai/gpt-oss-20b/resolve/main/config.json",
+        "https://huggingface.co/api/models/openai/gpt-oss-20b",
+        "https://huggingface.co/openai/gpt-oss-20b"
+      ]
+    },
+    {
+      "id": "gpt-oss-120b",
+      "name": "gpt-oss-120b",
+      "family": "gpt-oss",
+      "params_b": 116.83,
+      "active_b": 5.1,
+      "layers": 18,
+      "kv_heads": 8,
+      "head_dim": 64,
+      "ctx_max": 131072,
+      "weights_bytes": {
+        "int4": 65248893184
+      },
+      "sources": [
+        "https://huggingface.co/openai/gpt-oss-120b/resolve/main/config.json",
+        "https://huggingface.co/api/models/openai/gpt-oss-120b",
+        "https://huggingface.co/openai/gpt-oss-120b"
+      ]
+    },
+    {
+      "id": "deepseek-v3",
+      "name": "DeepSeek-V3",
+      "family": "DeepSeek",
+      "params_b": 671,
+      "active_b": 37,
+      "layers": 61,
+      "kv_heads": 128,
+      "head_dim": 192,
+      "kv_lora_rank": 512,
+      "rope_head_dim": 64,
+      "ctx_max": 163840,
+      "sources": [
+        "https://huggingface.co/deepseek-ai/DeepSeek-V3/resolve/main/config.json",
+        "https://huggingface.co/deepseek-ai/DeepSeek-V3"
+      ]
+    },
+    {
+      "id": "deepseek-r1",
+      "name": "DeepSeek-R1",
+      "family": "DeepSeek",
+      "params_b": 671,
+      "active_b": 37,
+      "layers": 61,
+      "kv_heads": 128,
+      "head_dim": 192,
+      "kv_lora_rank": 512,
+      "rope_head_dim": 64,
+      "ctx_max": 163840,
+      "sources": [
+        "https://huggingface.co/deepseek-ai/DeepSeek-R1/resolve/main/config.json",
+        "https://huggingface.co/api/models/deepseek-ai/DeepSeek-R1"
+      ]
+    },
+    {
+      "id": "deepseek-v3.2",
+      "name": "DeepSeek-V3.2",
+      "family": "DeepSeek",
+      "params_b": 671.9,
+      "active_b": 37,
+      "layers": 61,
+      "kv_heads": 128,
+      "head_dim": 192,
+      "kv_lora_rank": 512,
+      "rope_head_dim": 64,
+      "kv_bytes_per_token": 48068,
+      "ctx_max": 163840,
+      "sources": [
+        "https://huggingface.co/deepseek-ai/DeepSeek-V3.2/resolve/main/config.json",
+        "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+        "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V3.2"
+      ]
+    },
+    {
+      "id": "deepseek-v4-flash",
+      "name": "DeepSeek-V4-Flash",
+      "family": "DeepSeek",
+      "params_b": 284,
+      "active_b": 13,
+      "layers": 43,
+      "kv_heads": 1,
+      "head_dim": 512,
+      "kv_bytes_per_token": 3514,
+      "ctx_max": 1048576,
+      "weights_bytes": {
+        "int4": 159617149040
+      },
+      "sources": [
+        "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/resolve/main/config.json",
+        "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+        "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash"
+      ]
+    },
+    {
+      "id": "deepseek-v4-pro",
+      "name": "DeepSeek-V4-Pro",
+      "family": "DeepSeek",
+      "params_b": 1600,
+      "active_b": 49,
+      "layers": 61,
+      "kv_heads": 1,
+      "head_dim": 512,
+      "kv_bytes_per_token": 4807,
+      "ctx_max": 1048576,
+      "weights_bytes": {
+        "int4": 864721029744
+      },
+      "sources": [
+        "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/resolve/main/config.json",
+        "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro",
+        "https://recipes.vllm.ai/deepseek-ai/DeepSeek-V4-Pro"
+      ]
+    },
+    {
+      "id": "deepseek-v4.1-flash",
+      "name": "DeepSeek-V4.1-Flash",
+      "family": "DeepSeek",
+      "params_b": 763.2,
+      "active_b": 16,
+      "layers": 40,
+      "kv_heads": 1,
+      "head_dim": 512,
+      "kv_bytes_per_token": 890,
+      "ctx_max": 1048576,
+      "weights_bytes": {
+        "int4": 510296708312
+      },
+      "sources": [
+        "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/main/config.json",
+        "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+        "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V4.1-Flash"
+      ]
+    },
+    {
+      "id": "kimi-k2-thinking",
+      "name": "Kimi K2 Thinking",
+      "family": "Kimi",
+      "params_b": 1026.4,
+      "active_b": 32,
+      "layers": 61,
+      "kv_heads": 64,
+      "head_dim": 192,
+      "kv_lora_rank": 512,
+      "rope_head_dim": 64,
+      "ctx_max": 262144,
+      "weights_bytes": {
+        "int4": 594232561304
+      },
+      "sources": [
+        "https://huggingface.co/moonshotai/Kimi-K2-Thinking/resolve/main/config.json",
+        "https://huggingface.co/api/models/moonshotai/Kimi-K2-Thinking",
+        "https://huggingface.co/moonshotai/Kimi-K2-Thinking"
+      ]
+    }
+  ]
+}

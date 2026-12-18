@@ -1,0 +1,241 @@
+{
+  "checked": "2026-11-20",
+  "gpus": [
+    {
+      "id": "rtx-pro-6000-ws",
+      "name": "RTX PRO 6000 Blackwell Workstation",
+      "vendor": "NVIDIA",
+      "vram_gb": 96,
+      "tdp_w": 600,
+      "form": "desktop",
+      "sources": [
+        "https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/"
+      ]
+    },
+    {
+      "id": "rtx-pro-6000-maxq",
+      "name": "RTX PRO 6000 Blackwell Max-Q",
+      "vendor": "NVIDIA",
+      "vram_gb": 96,
+      "tdp_w": 300,
+      "form": "desktop",
+      "sources": [
+        "https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000-family/"
+      ]
+    },
+    {
+      "id": "rtx-6000-ada",
+      "name": "RTX 6000 Ada",
+      "vendor": "NVIDIA",
+      "vram_gb": 48,
+      "tdp_w": 300,
+      "form": "desktop",
+      "sources": [
+        "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx-6000/proviz-print-rtx6000-datasheet-web-2504660.pdf"
+      ]
+    },
+    {
+      "id": "rtx-5090",
+      "name": "GeForce RTX 5090",
+      "vendor": "NVIDIA",
+      "vram_gb": 32,
+      "tdp_w": 575,
+      "form": "desktop",
+      "sources": [
+        "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/"
+      ]
+    },
+    {
+      "id": "rtx-4090",
+      "name": "GeForce RTX 4090",
+      "vendor": "NVIDIA",
+      "vram_gb": 24,
+      "tdp_w": 450,
+      "form": "desktop",
+      "sources": [
+        "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/"
+      ]
+    },
+    {
+      "id": "rtx-pro-6000-server",
+      "name": "RTX PRO 6000 Blackwell Server Edition",
+      "vendor": "NVIDIA",
+      "vram_gb": 96,
+      "tdp_w": 600,
+      "form": "pcie",
+      "sources": [
+        "https://www.nvidia.com/en-us/data-center/rtx-pro-6000-blackwell-server-edition/",
+        "https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000-family/"
+      ]
+    },
+    {
+      "id": "h200-nvl",
+      "name": "H200 NVL",
+      "vendor": "NVIDIA",
+      "vram_gb": 141,
+      "tdp_w": 600,
+      "form": "pcie",
+      "sources": [
+        "https://www.nvidia.com/en-us/data-center/h200/"
+      ]
+    },
+    {
+      "id": "h100-nvl",
+      "name": "H100 NVL",
+      "vendor": "NVIDIA",
+      "vram_gb": 94,
+      "tdp_w": 400,
+      "form": "pcie",
+      "sources": [
+        "https://www.nvidia.com/en-us/data-center/h100/"
+      ]
+    },
+    {
+      "id": "h100-pcie",
+      "name": "H100 PCIe",
+      "vendor": "NVIDIA",
+      "vram_gb": 80,
+      "tdp_w": 350,
+      "form": "pcie",
+      "sources": [
+        "https://www.nvidia.com/content/dam/en-zz/Solutions/gtcs22/data-center/h100/PB-11133-001_v01.pdf"
+      ]
+    },
+    {
+      "id": "l40s",
+      "name": "L40S",
+      "vendor": "NVIDIA",
+      "vram_gb": 48,
+      "tdp_w": 350,
+      "form": "pcie",
+      "sources": [
+        "https://www.nvidia.com/en-us/data-center/l40s/"
+      ]
+    },
+    {
+      "id": "l4",
+      "name": "L4",
+      "vendor": "NVIDIA",
+      "vram_gb": 24,
+      "tdp_w": 72,
+      "form": "pcie",
+      "sources": [
+        "https://www.nvidia.com/en-us/data-center/l4/"
+      ]
+    },
+    {
+      "id": "a100-80-pcie",
+      "name": "A100 80 GB PCIe",
+      "vendor": "NVIDIA",
+      "vram_gb": 80,
+      "tdp_w": 300,
+      "form": "pcie",
+      "sources": [
+        "https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/a100/pdf/nvidia-a100-datasheet-us-nvidia-1758950-r4-web.pdf"
+      ]
+    },
+    {
+      "id": "a100-40-pcie",
+      "name": "A100 40 GB PCIe",
+      "vendor": "NVIDIA",
+      "vram_gb": 40,
+      "tdp_w": 250,
+      "form": "pcie",
+      "sources": [
+        "https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/a100/pdf/nvidia-a100-datasheet-us-nvidia-1758950-r4-web.pdf"
+      ]
+    },
+    {
+      "id": "ascend-910b",
+      "name": "Huawei Ascend 910B, 64 GB",
+      "vendor": "Huawei",
+      "vram_gb": 64,
+      "tdp_w": 350,
+      "form": "npu",
+      "sources": [
+        "https://e.huawei.com/cn/products/computing/ascend/atlas-300i-a2",
+        "https://support.huawei.cn/enterprise/en/doc/EDOC1100370558/d3d87653/technical-specifications"
+      ]
+    },
+    {
+      "id": "b300",
+      "name": "B300 (HGX B300)",
+      "vendor": "NVIDIA",
+      "vram_gb": 288,
+      "tdp_w": 1100,
+      "form": "sxm",
+      "sources": [
+        "https://lenovopress.lenovo.com/lp2264-thinksystem-sr680a-v4-server",
+        "https://developer.nvidia.com/blog/inside-nvidia-blackwell-ultra-the-chip-powering-the-ai-factory-era/",
+        "https://docs.nvidia.com/dgx/dgxb300-user-guide/introduction-to-dgxb300.html"
+      ]
+    },
+    {
+      "id": "b200",
+      "name": "B200 (HGX B200)",
+      "vendor": "NVIDIA",
+      "vram_gb": 180,
+      "tdp_w": 1000,
+      "form": "sxm",
+      "sources": [
+        "https://lenovopress.lenovo.com/lp2226-thinksystem-nvidia-b200-180gb-1000w-gpu",
+        "https://docs.nvidia.com/dgx/dgxb200-user-guide/introduction-to-dgxb200.html"
+      ]
+    },
+    {
+      "id": "h200-sxm",
+      "name": "H200 SXM (HGX H200)",
+      "vendor": "NVIDIA",
+      "vram_gb": 141,
+      "tdp_w": 700,
+      "form": "sxm",
+      "sources": [
+        "https://www.nvidia.com/en-us/data-center/h200/"
+      ]
+    },
+    {
+      "id": "h100-sxm",
+      "name": "H100 SXM (HGX H100)",
+      "vendor": "NVIDIA",
+      "vram_gb": 80,
+      "tdp_w": 700,
+      "form": "sxm",
+      "sources": [
+        "https://www.nvidia.com/en-us/data-center/h100/"
+      ]
+    },
+    {
+      "id": "a100-80-sxm",
+      "name": "A100 80 GB SXM (HGX A100)",
+      "vendor": "NVIDIA",
+      "vram_gb": 80,
+      "tdp_w": 400,
+      "form": "sxm",
+      "sources": [
+        "https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/a100/pdf/nvidia-a100-datasheet-us-nvidia-1758950-r4-web.pdf"
+      ]
+    },
+    {
+      "id": "mi355x",
+      "name": "AMD Instinct MI355X",
+      "vendor": "AMD",
+      "vram_gb": 288,
+      "tdp_w": 1400,
+      "form": "sxm",
+      "sources": [
+        "https://www.amd.com/en/products/accelerators/instinct/mi350/mi355x.html"
+      ]
+    },
+    {
+      "id": "mi300x",
+      "name": "AMD Instinct MI300X",
+      "vendor": "AMD",
+      "vram_gb": 192,
+      "tdp_w": 750,
+      "form": "sxm",
+      "sources": [
+        "https://www.amd.com/en/products/accelerators/instinct/mi300/mi300x.html"
+      ]
+    }
+  ]
+}

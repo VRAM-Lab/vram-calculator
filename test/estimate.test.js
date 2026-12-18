@@ -1,0 +1,40 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { MODELS, GPUS, estimate, fits, occupancy, calculatorUrl } from "../src/index.js";
+
+test("Qwen3-32B, BF16, 32k context, 10 users ≈ 146 GiB", () => {
+  const e = estimate({ model: "qwen3-32b", quant: "fp16", ctx: 32768, users: 10 });
+  assert.equal(e.kv_gb, 80);
+  assert.equal(Math.round(e.total_gb), 146);
+  assert.ok(fits(e.total_gb).some((s) => s.gpu.id === "rtx-pro-6000-server" && s.count === 2 && s.status === "fits"));
+});
+
+test("KV defaults to FP8 for non-BF16 weights", () => {
+  const a = estimate({ model: "qwen3-32b", quant: "fp8", ctx: 32768, users: 10 });
+  assert.equal(a.kv_gb, 40);
+});
+
+test("MLA models use kv_lora_rank, MoE weights count all parameters", () => {
+  const m = MODELS.find((x) => x.kv_lora_rank);
+  assert.ok(m);
+  const e = estimate({ model: m, quant: "fp8", kv: "fp8", ctx: 1, users: 1 });
+  assert.equal(e.kv_gb * 2 ** 30, m.layers * (m.kv_lora_rank + m.rope_head_dim));
+});
+
+test("occupancy thresholds", () => {
+  assert.equal(occupancy(70, 100).status, "roomy");
+  assert.equal(occupancy(85, 100).status, "fits");
+  assert.equal(occupancy(90, 100).status, "tight");
+  assert.equal(occupancy(91, 100).status, "no");
+});
+
+test("data is complete and every record has sources", () => {
+  assert.ok(MODELS.length >= 20 && GPUS.length >= 20);
+  for (const m of MODELS) assert.ok(m.id && m.params_b > 0 && m.layers > 0 && m.sources.length, m.id);
+  for (const g of GPUS) assert.ok(g.id && g.vram_gb > 0 && g.sources.length, g.id);
+});
+
+test("calculator link carries the same parameters", () => {
+  assert.equal(calculatorUrl({ model: "qwen3-32b", quant: "fp16", ctx: 32768, users: 10 }), "https://vramlab.ru/kalkulyator-vram/?q=fp16&kv=fp16&ctx=32768&u=10&m=qwen3-32b");
+  assert.match(calculatorUrl({ model: { params_b: 70, layers: 80, kv_heads: 8, head_dim: 128 } }), /m=custom&p=70&l=80&h=8&d=128/);
+});
