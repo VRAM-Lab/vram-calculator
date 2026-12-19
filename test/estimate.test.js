@@ -9,9 +9,17 @@ test("Qwen3-32B, BF16, 32k context, 10 users ≈ 146 GiB", () => {
   assert.ok(fits(e.total_gb).some((s) => s.gpu.id === "rtx-pro-6000-server" && s.count === 2 && s.status === "fits"));
 });
 
-test("KV defaults to FP8 for non-BF16 weights", () => {
-  const a = estimate({ model: "qwen3-32b", quant: "fp8", ctx: 32768, users: 10 });
-  assert.equal(a.kv_gb, 40);
+test("KV defaults to FP8 only for FP8 and NVFP4 weights", () => {
+  assert.equal(estimate({ model: "qwen3-32b", quant: "fp8", ctx: 32768, users: 10 }).kv_gb, 40);
+  assert.equal(estimate({ model: "qwen3-32b", quant: "nvfp4", ctx: 32768, users: 10 }).kv_gb, 40);
+  assert.equal(estimate({ model: "qwen3-32b", quant: "int4", ctx: 32768, users: 10 }).kv_gb, 80);
+  assert.equal(estimate({ model: "qwen3-32b", quant: "q4_k_m", ctx: 32768, users: 10 }).kv_gb, 80);
+});
+
+test("runtime base repeats on every card after the first", () => {
+  const e = estimate({ model: "qwen3-32b", quant: "fp16", ctx: 32768, users: 10 });
+  const two = fits(e.total_gb).find((s) => s.gpu.id === "rtx-pro-6000-server" && s.count === 2);
+  assert.equal(two.used_pct, ((e.total_gb + 2) / 192) * 100);
 });
 
 test("MLA models use kv_lora_rank, MoE weights count all parameters", () => {
@@ -35,6 +43,7 @@ test("data is complete and every record has sources", () => {
 });
 
 test("calculator link carries the same parameters", () => {
+  assert.match(calculatorUrl({ model: "qwen3-32b", quant: "int4" }), /q=int4&kv=fp16/);
   assert.equal(calculatorUrl({ model: "qwen3-32b", quant: "fp16", ctx: 32768, users: 10 }), "https://vramlab.ru/kalkulyator-vram/?q=fp16&kv=fp16&ctx=32768&u=10&m=qwen3-32b");
   assert.match(calculatorUrl({ model: { params_b: 70, layers: 80, kv_heads: 8, head_dim: 128 } }), /m=custom&p=70&l=80&h=8&d=128/);
 });

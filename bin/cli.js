@@ -8,7 +8,7 @@ const HELP = `Usage: vram-calculator <model> [options]
 
 Options:
   -q, --quant   fp16 | fp8 | nvfp4 | int4 | q4_k_m   (default fp16)
-      --kv      fp16 | fp8   KV cache format (default: fp16 for fp16 weights, else fp8)
+      --kv      fp16 | fp8   KV cache format (default: fp8 for fp8/nvfp4 weights, else fp16)
   -c, --ctx     context length in tokens (default 32768)
   -u, --users   concurrent users (default 1)
       --json    print JSON

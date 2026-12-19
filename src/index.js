@@ -45,14 +45,14 @@ export function kvBytesPerToken(model, kvBytes) {
 
 /**
  * @param {{ model: object | string, quant?: Quant, kv?: KvQuant, ctx?: number, users?: number }} input
- * kv defaults to fp16 when weights are fp16, otherwise fp8.
+ * kv defaults to fp8 for fp8 and nvfp4 weights (vLLM server setups), otherwise fp16 (vLLM, Ollama and llama.cpp defaults).
  */
 export function estimate({ model, quant = "fp16", kv, ctx = 32768, users = 1 }) {
   const m = typeof model === "string" ? findModel(model) : model;
   if (!m) throw new Error(`Unknown model: ${model}`);
   const file = num(m.weights_bytes?.[quant]) / GIB;
   const weights_gb = file > 0 ? file : (num(m.params_b) * 1e9 * (WEIGHT_BYTES[quant] ?? WEIGHT_BYTES.fp16)) / GIB;
-  const kvType = kv ?? (quant === "fp16" ? "fp16" : "fp8");
+  const kvType = kv ?? defaultKv(quant);
   const kv_gb = (kvBytesPerToken(m, KV_BYTES[kvType] ?? KV_BYTES.fp16) * num(ctx) * num(users)) / GIB;
   const runtime_gb = RUNTIME_BASE_GB + RUNTIME_SHARE_OF_WEIGHTS * weights_gb;
   return { weights_gb, kv_gb, runtime_gb, total_gb: weights_gb + kv_gb + runtime_gb };
@@ -69,13 +69,19 @@ export function occupancy(total_gb, vram_total_gb) {
 
 const COUNTS = { desktop: [1, 2, 4], pcie: [1, 2, 4, 8], sxm: [8], npu: [8] };
 
-/** GPU setups that fit total_gb, smallest first (fewer cards, then less memory). */
+/** Default KV cache format for a weights format. */
+export const defaultKv = (quant) => (quant === "fp8" || quant === "nvfp4" ? "fp8" : "fp16");
+
+/**
+ * GPU setups that fit total_gb, smallest first (fewer cards, then less memory).
+ * GPU memory is not shared: the 2 GiB runtime base repeats on every card after the first.
+ */
 export function fits(total_gb, gpus = GPUS) {
   const out = [];
   for (const gpu of gpus)
     for (const count of COUNTS[gpu.form] ?? [1, 2, 4, 8]) {
       const vram_total_gb = gpu.vram_gb * count;
-      const o = occupancy(total_gb, vram_total_gb);
+      const o = occupancy(total_gb + (count - 1) * RUNTIME_BASE_GB, vram_total_gb);
       if (o.status !== "no") out.push({ gpu, count, vram_total_gb, ...o });
     }
   return out.sort((a, b) => a.count - b.count || a.vram_total_gb - b.vram_total_gb);
@@ -89,7 +95,7 @@ export function findModel(id) {
 /** Link to the same estimate in the online calculator. */
 export function calculatorUrl({ model, quant = "fp16", kv, ctx = 32768, users = 1 }) {
   const m = typeof model === "string" ? findModel(model) : model;
-  const p = new URLSearchParams({ q: quant, kv: kv ?? (quant === "fp16" ? "fp16" : "fp8"), ctx: String(ctx), u: String(users) });
+  const p = new URLSearchParams({ q: quant, kv: kv ?? defaultKv(quant), ctx: String(ctx), u: String(users) });
   if (m && MODELS.includes(m)) p.set("m", m.id);
   else if (m) Object.entries({ m: "custom", p: m.params_b, l: m.layers, h: m.kv_heads, d: m.head_dim }).forEach(([k, v]) => p.set(k, String(v)));
   return `https://vramlab.ru/kalkulyator-vram/?${p}`;

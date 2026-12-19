@@ -20,8 +20,8 @@ Qwen3-32B · fp16 · ctx 32768 · 10 user(s)
   total      146.1 GiB
 
 Fits:
-  2× RTX PRO 6000 Blackwell Server Edition     76 %  fits
-  2× H200 NVL                                  52 %  roomy
+  2× RTX PRO 6000 Blackwell Server Edition     77 %  fits
+  2× H200 NVL                                  53 %  roomy
   ...
 ```
 
@@ -30,7 +30,7 @@ Fits:
 | Option | Values | Default |
 |---|---|---|
 | `--quant`, `-q` | `fp16` (BF16), `fp8`, `nvfp4`, `int4`, `q4_k_m` | `fp16` |
-| `--kv` | `fp16`, `fp8` | `fp16` for BF16 weights, else `fp8` |
+| `--kv` | `fp16`, `fp8` | `fp8` for FP8 and NVFP4 weights, else `fp16` |
 | `--ctx`, `-c` | context length, tokens | `32768` |
 | `--users`, `-u` | concurrent users | `1` |
 | `--params --layers --kv-heads --head-dim` | your own model | |
@@ -44,7 +44,7 @@ All values in GiB.
 |---|---|
 | Weights | all parameters × bytes per weight: BF16 2, FP8 1, INT4/NVFP4 0.5625, Q4_K_M 0.606. MoE: all parameters, not active ones. Real safetensors size from Hugging Face where available |
 | KV cache | bytes per token × context × users. GQA: 2 × layers × KV heads × head dim × KV bytes. MLA (DeepSeek, Kimi): layers × (kv_lora_rank + rope_head_dim) × KV bytes |
-| Runtime (vLLM) | 2 GiB + 5 % of weights |
+| Runtime (vLLM) | 2 GiB + 5 % of weights, plus 2 GiB on every extra GPU: memory of several cards is not shared |
 
 Occupancy: up to 70 % roomy, up to 85 % fits, up to 90 % tight, above that does not fit.
 
