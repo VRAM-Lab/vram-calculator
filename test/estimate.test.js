@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { MODELS, GPUS, estimate, fits, occupancy, calculatorUrl } from "../src/index.js";
+import { MODELS, GPUS, estimate, fits, occupancy, calculatorUrl, defaultKv } from "../src/index.js";
 
 test("Qwen3-32B, BF16, 32k context, 10 users ≈ 146 GiB", () => {
   const e = estimate({ model: "qwen3-32b", quant: "fp16", ctx: 32768, users: 10 });
@@ -9,11 +9,14 @@ test("Qwen3-32B, BF16, 32k context, 10 users ≈ 146 GiB", () => {
   assert.ok(fits(e.total_gb).some((s) => s.gpu.id === "rtx-pro-6000-server" && s.count === 2 && s.status === "fits"));
 });
 
-test("KV defaults to FP8 only for FP8 and NVFP4 weights", () => {
-  assert.equal(estimate({ model: "qwen3-32b", quant: "fp8", ctx: 32768, users: 10 }).kv_gb, 40);
+test("KV is 16-bit by default, FP8 only where the weights file sets it", () => {
+  const qwen = MODELS.find((m) => m.id === "qwen3-32b");
+  assert.deepEqual(qwen.kv_fp8_formats, ["nvfp4"]);
+  assert.equal(estimate({ model: "qwen3-32b", quant: "fp8", ctx: 32768, users: 10 }).kv_gb, 80);
   assert.equal(estimate({ model: "qwen3-32b", quant: "nvfp4", ctx: 32768, users: 10 }).kv_gb, 40);
   assert.equal(estimate({ model: "qwen3-32b", quant: "int4", ctx: 32768, users: 10 }).kv_gb, 80);
-  assert.equal(estimate({ model: "qwen3-32b", quant: "q4_k_m", ctx: 32768, users: 10 }).kv_gb, 80);
+  assert.equal(estimate({ model: "qwen3-32b", quant: "fp8", kv: "fp8", ctx: 32768, users: 10 }).kv_gb, 40);
+  assert.equal(defaultKv({ params_b: 70, layers: 80, kv_heads: 8, head_dim: 128 }, "fp8"), "fp16");
 });
 
 test("runtime base repeats on every card after the first", () => {

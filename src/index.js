@@ -18,7 +18,7 @@ const GIB = 2 ** 30;
 // int4: 4 bits + group scales + layers kept in 16 bits (embeddings, lm_head) ≈ 4.5 bits.
 // nvfp4: FP4 E2M1 + FP8 scale per 16 values = 4.5 bits (NVIDIA, "Introducing NVFP4").
 // q4_k_m: GGUF Q4_K_M ≈ 4.85 bits (llama.cpp tools/quantize/README.md).
-// If a model has weights_bytes[quant] (real safetensors size on Hugging Face), that value wins.
+// If a model has weights_bytes[quant] (real safetensors or GGUF size on Hugging Face), that value wins.
 export const WEIGHT_BYTES = { fp16: 2, fp8: 1, int4: 0.5625, nvfp4: 0.5625, q4_k_m: 0.606 };
 export const KV_BYTES = { fp16: 2, fp8: 1 };
 
@@ -45,14 +45,14 @@ export function kvBytesPerToken(model, kvBytes) {
 
 /**
  * @param {{ model: object | string, quant?: Quant, kv?: KvQuant, ctx?: number, users?: number }} input
- * kv defaults to fp8 for fp8 and nvfp4 weights (vLLM server setups), otherwise fp16 (vLLM, Ollama and llama.cpp defaults).
+ * kv defaults to fp16; fp8 only if the weights file itself sets an FP8 KV cache (see defaultKv).
  */
 export function estimate({ model, quant = "fp16", kv, ctx = 32768, users = 1 }) {
   const m = typeof model === "string" ? findModel(model) : model;
   if (!m) throw new Error(`Unknown model: ${model}`);
   const file = num(m.weights_bytes?.[quant]) / GIB;
   const weights_gb = file > 0 ? file : (num(m.params_b) * 1e9 * (WEIGHT_BYTES[quant] ?? WEIGHT_BYTES.fp16)) / GIB;
-  const kvType = kv ?? defaultKv(quant);
+  const kvType = kv ?? defaultKv(m, quant);
   const kv_gb = (kvBytesPerToken(m, KV_BYTES[kvType] ?? KV_BYTES.fp16) * num(ctx) * num(users)) / GIB;
   const runtime_gb = RUNTIME_BASE_GB + RUNTIME_SHARE_OF_WEIGHTS * weights_gb;
   return { weights_gb, kv_gb, runtime_gb, total_gb: weights_gb + kv_gb + runtime_gb };
@@ -69,8 +69,12 @@ export function occupancy(total_gb, vram_total_gb) {
 
 const COUNTS = { desktop: [1, 2, 4], pcie: [1, 2, 4, 8], sxm: [8], npu: [8] };
 
-/** Default KV cache format for a weights format. */
-export const defaultKv = (quant) => (quant === "fp8" || quant === "nvfp4" ? "fp8" : "fp16");
+/**
+ * Default KV cache format, as vLLM picks it with --kv-cache-dtype auto: 16-bit, unless the weights file
+ * itself sets FP8 for the KV cache (kv_cache_quant_algo in hf_quant_config.json or kv_cache_scheme in
+ * quantization_config). Such files are listed in model.kv_fp8_formats.
+ */
+export const defaultKv = (model, quant) => (model?.kv_fp8_formats?.includes(quant) ? "fp8" : "fp16");
 
 /**
  * GPU setups that fit total_gb, smallest first (fewer cards, then less memory).
@@ -95,7 +99,7 @@ export function findModel(id) {
 /** Link to the same estimate in the online calculator. */
 export function calculatorUrl({ model, quant = "fp16", kv, ctx = 32768, users = 1 }) {
   const m = typeof model === "string" ? findModel(model) : model;
-  const p = new URLSearchParams({ q: quant, kv: kv ?? defaultKv(quant), ctx: String(ctx), u: String(users) });
+  const p = new URLSearchParams({ q: quant, kv: kv ?? defaultKv(m, quant), ctx: String(ctx), u: String(users) });
   if (m && MODELS.includes(m)) p.set("m", m.id);
   else if (m) Object.entries({ m: "custom", p: m.params_b, l: m.layers, h: m.kv_heads, d: m.head_dim }).forEach(([k, v]) => p.set(k, String(v)));
   return `https://vramlab.ru/kalkulyator-vram/?${p}`;

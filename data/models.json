@@ -12,13 +12,20 @@
       "ctx_max": 40960,
       "weights_bytes": {
         "fp8": 34322567640,
-        "int4": 19325481744
+        "int4": 19325481744,
+        "nvfp4": 20666404224,
+        "q4_k_m": 19762149024
       },
+      "kv_fp8_formats": [
+        "nvfp4"
+      ],
       "sources": [
         "https://huggingface.co/Qwen/Qwen3-32B/resolve/main/config.json",
         "https://huggingface.co/api/models/Qwen/Qwen3-32B",
         "https://huggingface.co/Qwen/Qwen3-32B-FP8",
-        "https://huggingface.co/Qwen/Qwen3-32B-AWQ"
+        "https://huggingface.co/Qwen/Qwen3-32B-AWQ",
+        "https://huggingface.co/nvidia/Qwen3-32B-NVFP4",
+        "https://huggingface.co/Qwen/Qwen3-32B-GGUF"
       ]
     },
     {
@@ -32,13 +39,20 @@
       "ctx_max": 40960,
       "weights_bytes": {
         "fp8": 9436628784,
-        "int4": 6098581864
+        "int4": 6098581864,
+        "nvfp4": 6397066384,
+        "q4_k_m": 5027783488
       },
+      "kv_fp8_formats": [
+        "nvfp4"
+      ],
       "sources": [
         "https://huggingface.co/Qwen/Qwen3-8B/resolve/main/config.json",
         "https://huggingface.co/api/models/Qwen/Qwen3-8B",
         "https://huggingface.co/Qwen/Qwen3-8B-FP8",
-        "https://huggingface.co/Qwen/Qwen3-8B-AWQ"
+        "https://huggingface.co/Qwen/Qwen3-8B-AWQ",
+        "https://huggingface.co/nvidia/Qwen3-8B-NVFP4",
+        "https://huggingface.co/Qwen/Qwen3-8B-GGUF"
       ]
     },
     {
@@ -52,13 +66,20 @@
       "ctx_max": 40960,
       "weights_bytes": {
         "fp8": 16326253296,
-        "int4": 9976690240
+        "int4": 9976690240,
+        "nvfp4": 10544431632,
+        "q4_k_m": 9001752960
       },
+      "kv_fp8_formats": [
+        "nvfp4"
+      ],
       "sources": [
         "https://huggingface.co/Qwen/Qwen3-14B/resolve/main/config.json",
         "https://huggingface.co/api/models/Qwen/Qwen3-14B",
         "https://huggingface.co/Qwen/Qwen3-14B-FP8",
-        "https://huggingface.co/Qwen/Qwen3-14B-AWQ"
+        "https://huggingface.co/Qwen/Qwen3-14B-AWQ",
+        "https://huggingface.co/nvidia/Qwen3-14B-NVFP4",
+        "https://huggingface.co/Qwen/Qwen3-14B-GGUF"
       ]
     },
     {
@@ -72,13 +93,20 @@
       "head_dim": 128,
       "ctx_max": 40960,
       "weights_bytes": {
-        "fp8": 32449487768
+        "fp8": 32449487768,
+        "nvfp4": 18096329088,
+        "q4_k_m": 18556685824
       },
+      "kv_fp8_formats": [
+        "nvfp4"
+      ],
       "sources": [
         "https://huggingface.co/Qwen/Qwen3-30B-A3B/resolve/main/config.json",
         "https://huggingface.co/api/models/Qwen/Qwen3-30B-A3B",
         "https://huggingface.co/Qwen/Qwen3-30B-A3B",
-        "https://huggingface.co/Qwen/Qwen3-30B-A3B-FP8"
+        "https://huggingface.co/Qwen/Qwen3-30B-A3B-FP8",
+        "https://huggingface.co/nvidia/Qwen3-30B-A3B-NVFP4",
+        "https://huggingface.co/Qwen/Qwen3-30B-A3B-GGUF"
       ]
     },
     {
@@ -92,12 +120,19 @@
       "head_dim": 128,
       "ctx_max": 40960,
       "weights_bytes": {
-        "fp8": 239044149304
+        "fp8": 239044149304,
+        "nvfp4": 134118973816,
+        "q4_k_m": 142154074176
       },
+      "kv_fp8_formats": [
+        "nvfp4"
+      ],
       "sources": [
         "https://huggingface.co/Qwen/Qwen3-235B-A22B/resolve/main/config.json",
         "https://huggingface.co/api/models/Qwen/Qwen3-235B-A22B",
-        "https://huggingface.co/Qwen/Qwen3-235B-A22B-FP8"
+        "https://huggingface.co/Qwen/Qwen3-235B-A22B-FP8",
+        "https://huggingface.co/nvidia/Qwen3-235B-A22B-NVFP4",
+        "https://huggingface.co/Qwen/Qwen3-235B-A22B-GGUF"
       ]
     },
     {
@@ -112,13 +147,20 @@
       "ctx_max": 262144,
       "weights_bytes": {
         "fp8": 127163011832,
-        "int4": 78864326320
+        "int4": 78864326320,
+        "nvfp4": 83495005008,
+        "q4_k_m": 76536964608
       },
+      "kv_fp8_formats": [
+        "nvfp4"
+      ],
       "sources": [
         "https://huggingface.co/Qwen/Qwen3.5-122B-A10B/resolve/main/config.json",
         "https://huggingface.co/api/models/Qwen/Qwen3.5-122B-A10B",
         "https://huggingface.co/Qwen/Qwen3.5-122B-A10B-FP8",
-        "https://huggingface.co/Qwen/Qwen3.5-122B-A10B-GPTQ-Int4"
+        "https://huggingface.co/Qwen/Qwen3.5-122B-A10B-GPTQ-Int4",
+        "https://huggingface.co/nvidia/Qwen3.5-122B-A10B-NVFP4",
+        "https://huggingface.co/unsloth/Qwen3.5-122B-A10B-GGUF"
       ]
     },
     {
@@ -132,12 +174,19 @@
       "head_dim": 256,
       "ctx_max": 262144,
       "weights_bytes": {
-        "fp8": 406151669464
+        "fp8": 406151669464,
+        "nvfp4": 251185775993,
+        "q4_k_m": 244093630912
       },
+      "kv_fp8_formats": [
+        "nvfp4"
+      ],
       "sources": [
         "https://huggingface.co/Qwen/Qwen3.5-397B-A17B/resolve/main/config.json",
         "https://huggingface.co/api/models/Qwen/Qwen3.5-397B-A17B",
-        "https://huggingface.co/Qwen/Qwen3.5-397B-A17B-FP8"
+        "https://huggingface.co/Qwen/Qwen3.5-397B-A17B-FP8",
+        "https://huggingface.co/nvidia/Qwen3.5-397B-A17B-NVFP4",
+        "https://huggingface.co/unsloth/Qwen3.5-397B-A17B-GGUF"
       ]
     },
     {
@@ -151,12 +200,16 @@
       "head_dim": 256,
       "ctx_max": 262144,
       "weights_bytes": {
-        "fp8": 37463662160
+        "fp8": 37463662160,
+        "nvfp4": 23424338320,
+        "q4_k_m": 20542732576
       },
       "sources": [
         "https://huggingface.co/Qwen/Qwen3.6-35B-A3B/resolve/main/config.json",
         "https://huggingface.co/api/models/Qwen/Qwen3.6-35B-A3B",
-        "https://huggingface.co/Qwen/Qwen3.6-35B-A3B-FP8"
+        "https://huggingface.co/Qwen/Qwen3.6-35B-A3B-FP8",
+        "https://huggingface.co/nvidia/Qwen3.6-35B-A3B-NVFP4",
+        "https://huggingface.co/ggml-org/Qwen3.6-35B-A3B-GGUF"
       ]
     },
     {
@@ -169,12 +222,16 @@
       "head_dim": 256,
       "ctx_max": 262144,
       "weights_bytes": {
-        "fp8": 30866866928
+        "fp8": 30866866928,
+        "nvfp4": 21921697280,
+        "q4_k_m": 19403678976
       },
       "sources": [
         "https://huggingface.co/Qwen/Qwen3.8-27B/resolve/main/config.json",
         "https://huggingface.co/api/models/Qwen/Qwen3.8-27B",
-        "https://huggingface.co/Qwen/Qwen3.8-27B-FP8"
+        "https://huggingface.co/Qwen/Qwen3.8-27B-FP8",
+        "https://huggingface.co/nvidia/Qwen3.8-27B-NVFP4",
+        "https://huggingface.co/ggml-org/Qwen3.8-27B-GGUF"
       ]
     },
     {
@@ -188,11 +245,15 @@
       "head_dim": 256,
       "ctx_max": 262144,
       "weights_bytes": {
-        "fp8": 185523317458
+        "fp8": 185523317458,
+        "nvfp4": 132680249378,
+        "q4_k_m": 119599030080
       },
       "sources": [
         "https://huggingface.co/Qwen/Qwen3.8-Flash-Next/resolve/main/config.json",
-        "https://huggingface.co/Qwen/Qwen3.8-Flash-Next-FP8"
+        "https://huggingface.co/Qwen/Qwen3.8-Flash-Next-FP8",
+        "https://huggingface.co/nvidia/Qwen3.8-Flash-Next-NVFP4",
+        "https://huggingface.co/bartowski/Qwen3.8-Flash-Next-GGUF"
       ]
     },
     {
@@ -206,12 +267,17 @@
       "head_dim": 256,
       "ctx_max": 262144,
       "weights_bytes": {
-        "fp8": 2496102697232
+        "fp8": 2496102697232,
+        "nvfp4": 1444488180456
       },
+      "kv_fp8_formats": [
+        "nvfp4"
+      ],
       "sources": [
         "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B/resolve/main/config.json",
         "https://huggingface.co/api/models/Qwen/Qwen3.8-2.4T-A95B",
-        "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B-FP8"
+        "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B-FP8",
+        "https://huggingface.co/nvidia/Qwen3.8-2.4T-A95B-NVFP4"
       ]
     },
     {
@@ -225,13 +291,21 @@
       "ctx_max": 131072,
       "weights_bytes": {
         "fp8": 9081287040,
-        "int4": 5727938576
+        "int4": 5727938576,
+        "nvfp4": 6027861376,
+        "q4_k_m": 4920739232
       },
+      "kv_fp8_formats": [
+        "fp8",
+        "nvfp4"
+      ],
       "sources": [
         "https://huggingface.co/unsloth/Meta-Llama-3.1-8B-Instruct/resolve/main/config.json",
         "https://huggingface.co/api/models/meta-llama/Llama-3.1-8B-Instruct",
         "https://huggingface.co/nvidia/Llama-3.1-8B-Instruct-FP8",
-        "https://huggingface.co/hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4"
+        "https://huggingface.co/hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4",
+        "https://huggingface.co/nvidia/Llama-3.1-8B-Instruct-NVFP4",
+        "https://huggingface.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF"
       ]
     },
     {
@@ -245,13 +319,20 @@
       "ctx_max": 131072,
       "weights_bytes": {
         "fp8": 72656585760,
-        "int4": 39767996256
+        "int4": 39767996256,
+        "nvfp4": 42709318472,
+        "q4_k_m": 42520398400
       },
+      "kv_fp8_formats": [
+        "fp8"
+      ],
       "sources": [
         "https://huggingface.co/nvidia/Llama-3.1-70B-Instruct-FP8/resolve/main/config.json",
         "https://huggingface.co/api/models/meta-llama/Llama-3.1-70B-Instruct",
         "https://huggingface.co/nvidia/Llama-3.1-70B-Instruct-FP8",
-        "https://huggingface.co/hugging-quants/Meta-Llama-3.1-70B-Instruct-AWQ-INT4"
+        "https://huggingface.co/hugging-quants/Meta-Llama-3.1-70B-Instruct-AWQ-INT4",
+        "https://huggingface.co/RedHatAI/Llama-3.1-70B-Instruct-NVFP4",
+        "https://huggingface.co/bartowski/Meta-Llama-3.1-70B-Instruct-GGUF"
       ]
     },
     {
@@ -264,13 +345,21 @@
       "head_dim": 128,
       "ctx_max": 131072,
       "weights_bytes": {
-        "fp8": 72656585760
+        "fp8": 72656585760,
+        "nvfp4": 42709324392,
+        "q4_k_m": 42520398816
       },
+      "kv_fp8_formats": [
+        "fp8",
+        "nvfp4"
+      ],
       "sources": [
         "https://huggingface.co/unsloth/Llama-3.3-70B-Instruct/resolve/main/config.json",
         "https://huggingface.co/api/models/meta-llama/Llama-3.3-70B-Instruct",
         "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-70B/resolve/main/config.json",
-        "https://huggingface.co/nvidia/Llama-3.3-70B-Instruct-FP8"
+        "https://huggingface.co/nvidia/Llama-3.3-70B-Instruct-FP8",
+        "https://huggingface.co/nvidia/Llama-3.3-70B-Instruct-NVFP4",
+        "https://huggingface.co/bartowski/Llama-3.3-70B-Instruct-GGUF"
       ]
     },
     {
@@ -284,13 +373,18 @@
       "ctx_max": 131072,
       "weights_bytes": {
         "fp8": 410060551984,
-        "int4": 219278451608
+        "int4": 219278451608,
+        "nvfp4": 234340306864
       },
+      "kv_fp8_formats": [
+        "nvfp4"
+      ],
       "sources": [
         "https://huggingface.co/RedHatAI/Meta-Llama-3.1-405B-Instruct-FP8/resolve/main/config.json",
         "https://huggingface.co/api/models/meta-llama/Llama-3.1-405B-Instruct",
         "https://huggingface.co/RedHatAI/Meta-Llama-3.1-405B-Instruct-FP8",
-        "https://huggingface.co/hugging-quants/Meta-Llama-3.1-405B-Instruct-AWQ-INT4"
+        "https://huggingface.co/hugging-quants/Meta-Llama-3.1-405B-Instruct-AWQ-INT4",
+        "https://huggingface.co/nvidia/Llama-3.1-405B-Instruct-NVFP4"
       ]
     },
     {
@@ -304,12 +398,14 @@
       "head_dim": 64,
       "ctx_max": 131072,
       "weights_bytes": {
-        "int4": 13761316904
+        "int4": 13761316904,
+        "q4_k_m": 11624759488
       },
       "sources": [
         "https://huggingface.co/openai/gpt-oss-20b/resolve/main/config.json",
         "https://huggingface.co/api/models/openai/gpt-oss-20b",
-        "https://huggingface.co/openai/gpt-oss-20b"
+        "https://huggingface.co/openai/gpt-oss-20b",
+        "https://huggingface.co/unsloth/gpt-oss-20b-GGUF"
       ]
     },
     {
@@ -323,12 +419,14 @@
       "head_dim": 64,
       "ctx_max": 131072,
       "weights_bytes": {
-        "int4": 65248893184
+        "int4": 65248893184,
+        "q4_k_m": 62768723552
       },
       "sources": [
         "https://huggingface.co/openai/gpt-oss-120b/resolve/main/config.json",
         "https://huggingface.co/api/models/openai/gpt-oss-120b",
-        "https://huggingface.co/openai/gpt-oss-120b"
+        "https://huggingface.co/openai/gpt-oss-120b",
+        "https://huggingface.co/unsloth/gpt-oss-120b-GGUF"
       ]
     },
     {
@@ -343,9 +441,15 @@
       "kv_lora_rank": 512,
       "rope_head_dim": 64,
       "ctx_max": 163840,
+      "weights_bytes": {
+        "nvfp4": 396699634760,
+        "q4_k_m": 404430187072
+      },
       "sources": [
         "https://huggingface.co/deepseek-ai/DeepSeek-V3/resolve/main/config.json",
-        "https://huggingface.co/deepseek-ai/DeepSeek-V3"
+        "https://huggingface.co/deepseek-ai/DeepSeek-V3",
+        "https://huggingface.co/nvidia/DeepSeek-V3-0324-NVFP4",
+        "https://huggingface.co/unsloth/DeepSeek-V3-GGUF"
       ]
     },
     {
@@ -360,9 +464,15 @@
       "kv_lora_rank": 512,
       "rope_head_dim": 64,
       "ctx_max": 163840,
+      "weights_bytes": {
+        "nvfp4": 396699634760,
+        "q4_k_m": 404430187616
+      },
       "sources": [
         "https://huggingface.co/deepseek-ai/DeepSeek-R1/resolve/main/config.json",
-        "https://huggingface.co/api/models/deepseek-ai/DeepSeek-R1"
+        "https://huggingface.co/api/models/deepseek-ai/DeepSeek-R1",
+        "https://huggingface.co/nvidia/DeepSeek-R1-NVFP4",
+        "https://huggingface.co/unsloth/DeepSeek-R1-GGUF"
       ]
     },
     {
@@ -378,10 +488,19 @@
       "rope_head_dim": 64,
       "kv_bytes_per_token": 48068,
       "ctx_max": 163840,
+      "weights_bytes": {
+        "nvfp4": 388106716896,
+        "q4_k_m": 405398024320
+      },
+      "kv_fp8_formats": [
+        "nvfp4"
+      ],
       "sources": [
         "https://huggingface.co/deepseek-ai/DeepSeek-V3.2/resolve/main/config.json",
         "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
-        "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V3.2"
+        "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V3.2",
+        "https://huggingface.co/nvidia/DeepSeek-V3.2-NVFP4",
+        "https://huggingface.co/unsloth/DeepSeek-V3.2-GGUF"
       ]
     },
     {
@@ -396,12 +515,14 @@
       "kv_bytes_per_token": 3514,
       "ctx_max": 1048576,
       "weights_bytes": {
-        "int4": 159617149040
+        "int4": 159617149040,
+        "nvfp4": 168281985176
       },
       "sources": [
         "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/resolve/main/config.json",
         "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
-        "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash"
+        "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash",
+        "https://huggingface.co/nvidia/DeepSeek-V4-Flash-NVFP4"
       ]
     },
     {
@@ -416,12 +537,14 @@
       "kv_bytes_per_token": 4807,
       "ctx_max": 1048576,
       "weights_bytes": {
-        "int4": 864721029744
+        "int4": 864721029744,
+        "nvfp4": 913092561960
       },
       "sources": [
         "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/resolve/main/config.json",
         "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro",
-        "https://recipes.vllm.ai/deepseek-ai/DeepSeek-V4-Pro"
+        "https://recipes.vllm.ai/deepseek-ai/DeepSeek-V4-Pro",
+        "https://huggingface.co/nvidia/DeepSeek-V4-Pro-NVFP4"
       ]
     },
     {
@@ -436,12 +559,14 @@
       "kv_bytes_per_token": 890,
       "ctx_max": 1048576,
       "weights_bytes": {
-        "int4": 510296708312
+        "int4": 510296708312,
+        "nvfp4": 428986460424
       },
       "sources": [
         "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/main/config.json",
         "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
-        "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V4.1-Flash"
+        "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V4.1-Flash",
+        "https://huggingface.co/nvidia/DeepSeek-V4.1-Flash-NVFP4"
       ]
     },
     {
@@ -457,12 +582,19 @@
       "rope_head_dim": 64,
       "ctx_max": 262144,
       "weights_bytes": {
-        "int4": 594232561304
+        "int4": 594232561304,
+        "nvfp4": 594238829536,
+        "q4_k_m": 621245226208
       },
+      "kv_fp8_formats": [
+        "nvfp4"
+      ],
       "sources": [
         "https://huggingface.co/moonshotai/Kimi-K2-Thinking/resolve/main/config.json",
         "https://huggingface.co/api/models/moonshotai/Kimi-K2-Thinking",
-        "https://huggingface.co/moonshotai/Kimi-K2-Thinking"
+        "https://huggingface.co/moonshotai/Kimi-K2-Thinking",
+        "https://huggingface.co/nvidia/Kimi-K2-Thinking-NVFP4",
+        "https://huggingface.co/unsloth/Kimi-K2-Thinking-GGUF"
       ]
     }
   ]
