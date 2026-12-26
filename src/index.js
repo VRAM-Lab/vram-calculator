@@ -43,13 +43,17 @@ export function kvBytesPerToken(model, kvBytes) {
   return 2 * num(model.layers) * num(model.kv_heads) * num(model.head_dim) * kvBytes;
 }
 
+/** Weights format used when none is given: the one the model is released in (native_format), else fp16. */
+export const defaultQuant = (model) => model?.native_format ?? "fp16";
+
 /**
  * @param {{ model: object | string, quant?: Quant, kv?: KvQuant, ctx?: number, users?: number }} input
- * kv defaults to fp16; fp8 only if the weights file itself sets an FP8 KV cache (see defaultKv).
+ * quant defaults to the format the model is released in (see defaultQuant). kv defaults to fp16; fp8 only if the weights file itself sets an FP8 KV cache (see defaultKv).
  */
-export function estimate({ model, quant = "fp16", kv, ctx = 32768, users = 1 }) {
+export function estimate({ model, quant, kv, ctx = 32768, users = 1 }) {
   const m = typeof model === "string" ? findModel(model) : model;
   if (!m) throw new Error(`Unknown model: ${model}`);
+  quant ??= defaultQuant(m);
   const file = num(m.weights_bytes?.[quant]) / GIB;
   const weights_gb = file > 0 ? file : (num(m.params_b) * 1e9 * (WEIGHT_BYTES[quant] ?? WEIGHT_BYTES.fp16)) / GIB;
   const kvType = kv ?? defaultKv(m, quant);
@@ -97,8 +101,9 @@ export function findModel(id) {
 }
 
 /** Link to the same estimate in the online calculator. */
-export function calculatorUrl({ model, quant = "fp16", kv, ctx = 32768, users = 1 }) {
+export function calculatorUrl({ model, quant, kv, ctx = 32768, users = 1 }) {
   const m = typeof model === "string" ? findModel(model) : model;
+  quant ??= defaultQuant(m);
   const p = new URLSearchParams({ q: quant, kv: kv ?? defaultKv(m, quant), ctx: String(ctx), u: String(users) });
   if (m && MODELS.includes(m)) p.set("m", m.id);
   else if (m) Object.entries({ m: "custom", p: m.params_b, l: m.layers, h: m.kv_heads, d: m.head_dim }).forEach(([k, v]) => p.set(k, String(v)));

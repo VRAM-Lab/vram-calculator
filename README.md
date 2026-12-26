@@ -6,7 +6,7 @@ How much GPU memory does a model need for inference? Weights + KV cache + runtim
 npx vram-calculator qwen3-32b --users 10
 ```
 
-**Online version:** [vramlab.ru/kalkulyator-vram](https://vramlab.ru/kalkulyator-vram/) · **Dataset with 603 ready estimates:** [Hugging Face](https://huggingface.co/datasets/VRAM-Lab/llm-vram-requirements)
+**Online version:** [vramlab.ru/kalkulyator-vram](https://vramlab.ru/kalkulyator-vram/) · **Dataset with 630 ready estimates:** [Hugging Face](https://huggingface.co/datasets/VRAM-Lab/llm-vram-requirements)
 
 ## Example
 
@@ -20,8 +20,9 @@ Qwen3-32B · fp16 · ctx 32768 · 10 user(s)
   total      146.1 GiB
 
 Fits:
-  2× RTX PRO 6000 Blackwell Server Edition     77 %  fits
-  2× H200 NVL                                  53 %  roomy
+  2× RTX PRO 5500 Blackwell                    88 %  tight
+  2× H100 NVL                                  79 %  fits
+  2× RTX PRO 6000 Blackwell Workstation        77 %  fits
   ...
 ```
 
@@ -29,7 +30,7 @@ Fits:
 
 | Option | Values | Default |
 |---|---|---|
-| `--quant`, `-q` | `fp16` (BF16), `fp8`, `nvfp4`, `int4`, `q4_k_m` | `fp16` |
+| `--quant`, `-q` | `fp16` (BF16), `fp8`, `nvfp4`, `int4`, `q4_k_m` | `fp16`; DeepSeek V4: `int4`, the format it is released in |
 | `--kv` | `fp16`, `fp8` | `fp16`; `fp8` only if the weights file sets an FP8 KV cache, as vLLM does with `--kv-cache-dtype auto` |
 | `--ctx`, `-c` | context length, tokens | `32768` |
 | `--users`, `-u` | concurrent users | `1` |
@@ -65,10 +66,10 @@ console.log(e.total_gb, fits(e.total_gb).slice(0, 3));
 
 | File | What |
 |---|---|
-| [`data/models.json`](data/models.json) | 24 models: Qwen 3–3.8, DeepSeek V3/R1/V3.2/V4, Llama 3.x, gpt-oss, Kimi K2 |
-| [`data/gpus.json`](data/gpus.json) | 21 accelerators: NVIDIA RTX, L40S, H100/H200, B200/B300, AMD MI300X/MI355X, Huawei Ascend |
+| [`data/models.json`](data/models.json) | 25 models: Qwen 3–4, DeepSeek V3/R1/V3.2/V4, Llama 3.x, gpt-oss, Kimi K2 |
+| [`data/gpus.json`](data/gpus.json) | 23 accelerators: NVIDIA RTX, L40S, H100/H200, B200/B300, AMD MI300X/MI355X, Huawei Ascend |
 
-Every record has links to its sources: `config.json` and file sizes on Hugging Face, vendor datasheets. Checked on 2026-11-20. Found an error? Open an issue.
+Every record has links to its sources: `config.json` and file sizes on Hugging Face, vendor datasheets. Checked on 2026-11-20; DeepSeek V4, Qwen4 and RTX PRO 5000 72 GB / 5500 on 2026-12-24. Found an error? Open an issue.
 
 ## На русском
 

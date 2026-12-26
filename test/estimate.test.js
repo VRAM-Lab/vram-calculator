@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { MODELS, GPUS, estimate, fits, occupancy, calculatorUrl, defaultKv } from "../src/index.js";
+import { MODELS, GPUS, estimate, fits, occupancy, calculatorUrl, defaultKv, defaultQuant } from "../src/index.js";
 
 test("Qwen3-32B, BF16, 32k context, 10 users ≈ 146 GiB", () => {
   const e = estimate({ model: "qwen3-32b", quant: "fp16", ctx: 32768, users: 10 });
@@ -49,4 +49,16 @@ test("calculator link carries the same parameters", () => {
   assert.match(calculatorUrl({ model: "qwen3-32b", quant: "int4" }), /q=int4&kv=fp16/);
   assert.equal(calculatorUrl({ model: "qwen3-32b", quant: "fp16", ctx: 32768, users: 10 }), "https://vramlab.ru/kalkulyator-vram/?q=fp16&kv=fp16&ctx=32768&u=10&m=qwen3-32b");
   assert.match(calculatorUrl({ model: { params_b: 70, layers: 80, kv_heads: 8, head_dim: 128 } }), /m=custom&p=70&l=80&h=8&d=128/);
+});
+
+test("DeepSeek V4 defaults to its release format, an explicit format wins", () => {
+  for (const id of ["deepseek-v4-flash", "deepseek-v4-pro", "deepseek-v4.1-flash"]) assert.equal(defaultQuant(MODELS.find((m) => m.id === id)), "int4", id);
+  assert.equal(estimate({ model: "deepseek-v4-flash" }).weights_gb, 166886535336 / 2 ** 30);
+  assert.equal(estimate({ model: "deepseek-v4-flash", quant: "fp16" }).weights_gb, (284e9 * 2) / 2 ** 30);
+  assert.match(calculatorUrl({ model: "deepseek-v4-flash" }), /q=int4/);
+  assert.equal(defaultQuant(MODELS.find((m) => m.id === "qwen3-32b")), "fp16");
+});
+
+test("GPU names are unique", () => {
+  assert.equal(new Set(GPUS.map((g) => g.name)).size, GPUS.length);
 });

@@ -1,5 +1,6 @@
 {
   "checked": "2026-11-20",
+  "updated": "2026-12-24",
   "gpus": [
     {
       "id": "rtx-pro-6000-ws",
@@ -22,6 +23,30 @@
       "sources": [
         "https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000-family/"
       ]
+    },
+    {
+      "id": "rtx-pro-5000-72",
+      "name": "RTX PRO 5000 Blackwell 72 GB",
+      "vendor": "NVIDIA",
+      "vram_gb": 72,
+      "tdp_w": 300,
+      "form": "desktop",
+      "sources": [
+        "https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-5000/"
+      ],
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "rtx-pro-5500",
+      "name": "RTX PRO 5500 Blackwell",
+      "vendor": "NVIDIA",
+      "vram_gb": 84,
+      "tdp_w": 600,
+      "form": "desktop",
+      "sources": [
+        "https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-5500/"
+      ],
+      "checked": "2026-12-24"
     },
     {
       "id": "rtx-6000-ada",
